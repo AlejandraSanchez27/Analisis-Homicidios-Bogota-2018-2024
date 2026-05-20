@@ -1,0 +1,11 @@
+# Archivos del sistema
+__pycache__/
+*.pyc
+.DS_Store
+
+# Entornos virtuales
+venv/
+env/
+
+# Si el GeoJSON pesa más de 50MB
+# data/*.geojson
