@@ -2,7 +2,7 @@ import pandas as pd
 import json
 
 #Carga de archivo
-with open ("DAILoc.geojson", "r", encoding="utf-8") as f:
+with open ("./Data/DAILoc.geojson", "r", encoding="utf-8") as f:
     data = json.load(f)
 
 #Conversion a Dataframe
@@ -22,4 +22,13 @@ homicidios = df[[
 # Renombrar para que sea legible
 homicidios.columns = ["localidad", 2018, 2019, 2020, 2021, 2022, 2023, 2024]
 
-print(homicidios.sort_values(2024, ascending=False))
+homicidios["total_periodo"] = homicidios[
+    [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+].sum(axis=1)
+
+print(
+    homicidios.sort_values(
+        "total_periodo",
+        ascending=False
+    )
+)
